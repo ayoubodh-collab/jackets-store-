@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JACKET STORE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#171717;font-family:Arial,sans-serif}
+header{background:#171717;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo span{color:#c66b43}
+header button,.buy,.hero a{border:0;background:#c66b43;color:white;padding:10px 17px;border-radius:3px;font-weight:bold;cursor:pointer}
+.hero{margin:24px auto;max-width:1100px;background:#20201f;color:white;padding:65px 7%;border-radius:7px}
+.hero small{color:#d79a7d}.hero h1{font-size:clamp(36px,7vw,62px);margin:14px 0}.hero p{color:#ccc;line-height:2}
+main{max-width:1100px;margin:45px auto;padding:0 15px}.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.filters button{padding:8px 14px;border:1px solid #ddd;background:white;border-radius:20px;cursor:pointer}.filters .active{background:#171717;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:white;padding:10px;border:1px solid #e5e0d8}.photo{height:250px;display:grid;place-items:center;background:linear-gradient(140deg,#ddd7cd,#f1eee8);color:#777;font-size:13px}
+.photo:before{content:"";width:120px;height:170px;background:#292929;clip-path:polygon(25% 0,42% 8%,58% 8%,75% 0,100% 20%,82% 42%,75% 34%,78% 100%,22% 100%,25% 34%,18% 42%,0 20%);position:absolute}
+.photo{position:relative}.photo span{z-index:1;background:#ffffffc9;padding:5px}
+.card h3{font-size:16px;margin:13px 4px 5px}.row{display:flex;justify-content:space-between;align-items:center;margin:12px 4px 4px}.price{font-weight:bold}
+footer{text-align:center;background:#171717;color:#aaa;padding:28px;margin-top:60px}
+#cart{position:fixed;inset:0;background:#0008;display:none;justify-content:center;align-items:center;padding:15px}
+.panel{background:white;padding:22px;width:min(430px,100%);border-radius:7px}.panel h2{margin-top:0}.close{float:left;border:0;background:none;font-size:24px;cursor:pointer}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:180px}.card{padding:7px}.hero{margin:12px;padding:45px 22px}.card h3{font-size:14px}}
+</style></head>
+<body>
+<header><div class="logo">JACKET<span>.</span>STORE</div><button onclick="showCart()">السلة (<b id="count">0</b>)</button></header>
+<section class="hero"><small>NEW COLLECTION</small><h1>أسلوبك يبدأ من هنا.</h1><p>اكتشف تشكيلتنا من الجاكيتات والسترات.</p><a href="#products">تسوق الآن</a></section>
+<main id="products"><div class="head"><div><h2>منتجاتنا</h2><p>اختر القطعة التي تناسبك.</p></div><div class="filters"><button class="active" onclick="filter('all',this)">الكل</button><button onclick="filter('جاكيت',this)">جاكيتات</button><button onclick="filter('سترة',this)">سترات</button></div></div>
+<div class="grid" id="grid"></div></main>
+<footer>JACKET STORE · جميع الحقوق محفوظة</footer>
+<div id="cart"><div class="panel"><button class="close" onclick="hideCart()">×</button><h2>سلة التسوق</h2><div id="items">السلة فارغة</div><p id="sum">المجموع: 0 دج</p><p style="font-size:12px;color:#777">لتفعيل الطلب عبر واتساب، أضف رقم المتجر في ملف الموقع.</p></div></div>
+<script>
+const products=[
+{name:"جاكيت أسود كلاسيكي",type:"جاكيت",price:6500},
+{name:"جاكيت بيج",type:"جاكيت",price:7200},
+{name:"سترة زيتية",type:"سترة",price:4800},
+{name:"جاكيت أزرق",type:"جاكيت",price:6900},
+{name:"جاكيت بني",type:"جاكيت",price:7500},
+{name:"سترة كلاسيكية",type:"سترة",price:5200}
+];
+let cart=[];
+const fmt=n=>n.toLocaleString("fr-FR")+" دج";
+function render(list=products){document.getElementById("grid").innerHTML=list.map((p,i)=>`<article class="card"><div class="photo"><span>ضع صورة المنتج هنا</span></div><h3>${p.name}</h3><div class="row"><b class="price">${fmt(p.price)}</b><button class="buy" onclick="add(${products.indexOf(p)})">أضف للسلة</button></div></article>`).join("")}
+function filter(t,b){document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(t==="all"?products:products.filter(p=>p.type===t))}
+function add(i){cart.push(products[i]);document.getElementById("count").textContent=cart.length}
+function showCart(){document.getElementById("cart").style.display="flex";document.getElementById("items").innerHTML=cart.length?cart.map(p=>`<p>${p.name} — ${fmt(p.price)}</p>`).join(""):"السلة فارغة";document.getElementById("sum").textContent="المجموع: "+fmt(cart.reduce((s,p)=>s+p.price,0))}
+function hideCart(){document.getElementById("cart").style.display="none"}render();
+</script></body></html>
